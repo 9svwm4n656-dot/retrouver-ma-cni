@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retrouver ma CNI — Cameroun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#152238;
+    --ink-soft:#3c4a63;
+    --paper:#F6F4EF;
+    --panel:#FFFFFF;
+    --gold:#B98A24;
+    --gold-soft:#E9D9AE;
+    --green:#1B7A43;
+    --line:#DCD6C7;
+    --muted:#6B7280;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace; letter-spacing:0.02em;}
+  a{color:inherit;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,244,239,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.05rem;}
+  .brand-mark{
+    width:34px; height:34px; border-radius:8px;
+    background:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    position:relative; flex-shrink:0;
+  }
+  .brand-mark::before{
+    content:"";
+    width:16px; height:11px;
+    border:1.6px solid var(--gold-soft);
+    border-radius:2px;
+  }
+  .brand-name{color:var(--ink);}
+  .brand-name span{color:var(--gold);}
+  nav a{
+    text-decoration:none; color:var(--ink-soft); font-size:0.92rem; font-weight:500;
+    margin-left:26px;
+  }
+  nav a:hover{color:var(--ink);}
+  nav{display:flex;}
+  @media(max-width:640px){ nav a:not(.don-link){display:none;} }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:64px 0 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center;
+  }
+  @media(max-width:860px){ .hero-grid{grid-template-columns:1fr;} }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--gold); font-weight:500;
+    background:var(--gold-soft); padding:6px 12px; border-radius:100px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:"●"; font-size:0.55rem; color:var(--green);}
+
+  h1{font-size:clamp(2.1rem, 4.6vw, 3.15rem); line-height:1.08; color:var(--ink);}
+  h1 em{font-style:normal; color:var(--gold);}
+
+  .lede{
+    margin-top:20px; font-size:1.08rem; line-height:1.6; color:var(--ink-soft); max-width:46ch;
+  }
+
+  .cta-row{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:15px 24px; border-radius:10px; font-weight:600; font-size:0.98rem;
+    text-decoration:none; border:1.5px solid transparent; cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+    font-family:'Inter',sans-serif;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--ink); color:#fff; box-shadow:0 6px 18px -6px rgba(21,34,56,0.45);}
+  .btn-outline{background:transparent; color:var(--ink); border-color:var(--ink);}
+
+  /* signature element: two half-cards that unite */
+  .card-union{
+    position:relative; height:280px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .half-card{
+    position:absolute; width:200px; height:126px;
+    border-radius:12px; border:1.6px solid var(--ink);
+    background:var(--panel);
+    box-shadow:0 18px 36px -18px rgba(21,34,56,0.35);
+  }
+  .half-card.left{
+    transform:translate(-58px,-18px) rotate(-9deg);
+    clip-path:polygon(0 0, 62% 0, 48% 100%, 0 100%);
+    border-right-style:dashed;
+  }
+  .half-card.right{
+    transform:translate(58px,18px) rotate(6deg);
+    clip-path:polygon(52% 0, 100% 0, 100% 100%, 38% 100%);
+    border-left-style:dashed;
+  }
+  .half-card .strip{
+    position:absolute; top:16px; left:16px; width:40px; height:50px;
+    border-radius:5px; background:var(--gold-soft);
+  }
+  .half-card .lines{position:absolute; left:66px; top:20px; display:flex; flex-direction:column; gap:7px;}
+  .half-card .lines span{display:block; width:100px; height:5px; border-radius:3px; background:var(--line);}
+  .half-card .lines span:nth-child(2){width:70px;}
+  .half-card.right .lines{left:auto; right:16px; align-items:flex-end;}
+  .half-card.right .strip{left:auto; right:16px;}
+  .union-label{
+    position:absolute; bottom:6px; font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase;
+  }
+
+  /* ---------- Trust strip ---------- */
+  .trust{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:22px 0; background:var(--panel);
+  }
+  .trust-inner{display:flex; gap:32px; flex-wrap:wrap; justify-content:space-between; font-size:0.88rem; color:var(--ink-soft);}
+  .trust-item{display:flex; align-items:center; gap:9px;}
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--green); flex-shrink:0;}
+
+  /* ---------- Section shared ---------- */
+  section{padding:72px 0;}
+  .section-head{max-width:620px; margin-bottom:44px;}
+  .section-head h2{font-size:clamp(1.6rem,3vw,2.1rem); color:var(--ink);}
+  .section-head p{color:var(--ink-soft); margin-top:12px; line-height:1.6;}
+
+  /* ---------- Path cards ---------- */
+  .paths{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  @media(max-width:760px){ .paths{grid-template-columns:1fr;} }
+  .path-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:32px; display:flex; flex-direction:column; gap:16px;
+  }
+  .path-card .tag{
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem; text-transform:uppercase;
+    letter-spacing:0.1em; color:var(--gold); font-weight:500;
+  }
+  .path-card h3{font-size:1.3rem; color:var(--ink);}
+  .path-card p{color:var(--ink-soft); line-height:1.55; font-size:0.96rem; margin:0;}
+  .path-card ul{margin:0; padding-left:18px; color:var(--ink-soft); font-size:0.92rem; line-height:1.7;}
+
+  /* ---------- Forms ---------- */
+  .form-shell{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:36px; scroll-margin-top:100px;
+  }
+  .form-shell + .form-shell{margin-top:24px;}
+  .form-head{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:26px; flex-wrap:wrap;}
+  .form-head h3{font-size:1.35rem;}
+  .badge{
+    font-family:'IBM Plex Mono',monospace; font-size:0.7rem; padding:5px 10px; border-radius:100px;
+    text-transform:uppercase; letter-spacing:0.06em;
+  }
+  .badge.perdu{background:#F3E4D8; color:#8A4B12;}
+  .badge.trouve{background:#DCEFE1; color:var(--green);}
+
+  .field-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  @media(max-width:560px){ .field-grid{grid-template-columns:1fr;} }
+  .field{display:flex; flex-direction:column; gap:7px; margin-bottom:18px;}
+  .field label{font-size:0.86rem; font-weight:600; color:var(--ink);}
+  .field .hint{font-size:0.78rem; color:var(--muted); font-weight:400;}
+  .field input, .field textarea{
+    padding:12px 14px; border-radius:9px; border:1.3px solid var(--line);
+    font-family:'Inter',sans-serif; font-size:0.95rem; background:#FCFBF8;
+    color:var(--ink);
+  }
+  .field input:focus, .field textarea:focus{
+    outline:none; border-color:var(--ink); background:#fff;
+  }
+  .consent{
+    display:flex; gap:10px; align-items:flex-start; font-size:0.86rem; color:var(--ink-soft);
+    margin:8px 0 22px; line-height:1.5;
+  }
+  .consent input{margin-top:3px;}
+  .form-note{
+    font-size:0.82rem; color:var(--muted); background:#F2EFE6; border-radius:9px;
+    padding:12px 14px; margin-bottom:22px; line-height:1.5;
+  }
+  .submit-btn{width:100%; justify-content:center; font-size:1rem;}
+  .confirm{
+    display:none; margin-top:18px; padding:14px 16px; border-radius:9px;
+    background:#DCEFE1; color:#155C33; font-size:0.9rem; font-weight:500;
+  }
+
+  /* ---------- Official notice ---------- */
+  .notice{
+    background:var(--ink); color:#EDEAE0; border-radius:var(--radius); padding:34px;
+    display:grid; grid-template-columns:auto 1fr; gap:20px; align-items:start;
+  }
+  @media(max-width:600px){ .notice{grid-template-columns:1fr;} }
+  .notice-icon{
+    width:42px; height:42px; border-radius:10px; background:rgba(255,255,255,0.1);
+    display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-weight:600;
+    flex-shrink:0;
+  }
+  .notice h3{color:#fff; font-size:1.15rem; margin-bottom:8px;}
+  .notice p{color:#C7C2B4; line-height:1.6; font-size:0.93rem; margin:0;}
+  .notice a{color:var(--gold-soft); text-decoration:underline;}
+
+  /* ---------- Donation ---------- */
+  .donate{
+    background:var(--panel); border:1px dashed var(--gold); border-radius:var(--radius);
+    padding:34px; display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; align-items:center;
+  }
+  .donate h3{font-size:1.2rem; margin-bottom:8px;}
+  .donate p{color:var(--ink-soft); font-size:0.92rem; max-width:44ch; line-height:1.55; margin:0;}
+  .momo-box{
+    background:var(--paper); border:1px solid var(--line); border-radius:10px;
+    padding:14px 20px; text-align:center; min-width:220px;
+  }
+  .momo-box .label{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:6px;}
+  .momo-box .num{font-family:'IBM Plex Mono',monospace; font-size:1.25rem; font-weight:500; color:var(--ink);}
+  .momo-box .sub{font-size:0.76rem; color:var(--muted); margin-top:4px;}
+
+  /* ---------- FAQ ---------- */
+  .faq-item{border-top:1px solid var(--line); padding:20px 0;}
+  .faq-item:last-child{border-bottom:1px solid var(--line);}
+  .faq-item h4{font-size:1rem; font-weight:600; margin-bottom:8px; color:var(--ink);}
+  .faq-item p{margin:0; color:var(--ink-soft); font-size:0.92rem; line-height:1.6;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink); color:#B7B2A2; padding:44px 0 28px; margin-top:20px;}
+  .foot-inner{display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; font-size:0.85rem;}
+  .foot-brand{color:#fff; font-family:'Fraunces',serif; font-weight:600; font-size:1.1rem; margin-bottom:8px;}
+  .foot-links a{text-decoration:none; color:#B7B2A2; margin-right:18px;}
+  .foot-links a:hover{color:#fff;}
+  .foot-bottom{margin-top:28px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.1); font-size:0.78rem; color:#8B876F;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner wrap" style="padding-left:0; padding-right:0;">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div class="brand-name">Retrouver <span>ma CNI</span></div>
+    </div>
+    <nav>
+      <a href="#perdu">J'ai perdu ma CNI</a>
+      <a href="#trouve">J'ai trouvé une CNI</a>
+      <a href="#don" class="don-link">Faire un don</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Service citoyen — Cameroun</div>
+      <h1>Chaque CNI égarée mérite de <em>retrouver</em> son propriétaire.</h1>
+      <p class="lede">Retrouver ma CNI met en relation, partout au Cameroun, les personnes qui ont perdu leur carte nationale d'identité avec celles qui en ont trouvé une. Gratuit pour signaler une perte comme une découverte.</p>
+      <div class="cta-row">
+        <a href="#perdu" class="btn btn-primary">J'ai perdu ma CNI</a>
+        <a href="#trouve" class="btn btn-outline">J'ai trouvé une CNI</a>
+      </div>
+    </div>
+    <div class="card-union">
+      <div class="half-card left"><div class="strip"></div><div class="lines"><span></span><span></span></div></div>
+      <div class="half-card right"><div class="strip"></div><div class="lines"><span></span><span></span></div></div>
+      <div class="union-label">perdue · retrouvée</div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap trust-inner">
+    <div class="trust-item"><span class="dot"></span> Gratuit pour signaler une perte</div>
+    <div class="trust-item"><span class="dot"></span> Gratuit pour signaler une trouvaille</div>
+    <div class="trust-item"><span class="dot"></span> Aucune donnée vendue à des tiers</div>
+    <div class="trust-item"><span class="dot"></span> Dons entièrement facultatifs</div>
+  </div>
+</div>
+
+<section class="wrap">
+  <div class="section-head">
+    <h2>Comment ça marche</h2>
+    <p>Deux chemins simples selon votre situation. Vos coordonnées ne sont partagées qu'en cas de correspondance, et seulement avec votre accord.</p>
+  </div>
+  <div class="paths">
+    <div class="path-card">
+      <span class="tag">Étape possible — 01</span>
+      <h3>Vous avez perdu votre CNI</h3>
+      <p>Décrivez votre carte pour permettre un rapprochement si quelqu'un la retrouve.</p>
+      <ul>
+        <li>Renseignez le numéro de la CNI si vous vous en souvenez</li>
+        <li>Laissez un moyen de contact</li>
+        <li>Faites aussi une déclaration à la gendarmerie ou au commissariat le plus proche — c'est la démarche officielle pour le renouvellement</li>
+      </ul>
+    </div>
+    <div class="path-card">
+      <span class="tag">Étape possible — 01</span>
+      <h3>Vous avez trouvé une CNI</h3>
+      <p>Merci pour votre geste. Signalez-la pour qu'elle retourne à son propriétaire.</p>
+      <ul>
+        <li>Renseignez le numéro inscrit sur la carte trouvée</li>
+        <li>Laissez un moyen de contact</li>
+        <li>En cas de correspondance, nous transmettons vos coordonnées au déclarant, avec votre accord</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="formulaires">
+  <div class="section-head">
+    <h2>Faire une déclaration</h2>
+    <p>Aucune information bancaire, aucun numéro d'identifiant national (NNI) n'est jamais demandé. Le service est gratuit.</p>
+  </div>
+
+  <div class="form-shell" id="perdu">
+    <div class="form-head">
+      <h3>J'ai perdu ma CNI</h3>
+      <span class="badge perdu">Déclaration de perte</span>
+    </div>
+    <form onsubmit="return handleSubmit(event, 'perdu')">
+      <div class="field">
+        <label for="p-cni">Numéro de la CNI <span class="hint">(si vous vous en souvenez)</span></label>
+        <input type="text" id="p-cni" maxlength="20" placeholder="Ex : 123456789">
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="p-nom">Nom</label>
+          <input type="text" id="p-nom" required>
+        </div>
+        <div class="field">
+          <label for="p-prenom">Prénom</label>
+          <input type="text" id="p-prenom" required>
+        </div>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="p-tel">Téléphone <span class="hint">(ex : +237 6 77 00 00 00)</span></label>
+          <input type="tel" id="p-tel" required>
+        </div>
+        <div class="field">
+          <label for="p-email">Email <span class="hint">(facultatif)</span></label>
+          <input type="email" id="p-email">
+        </div>
+      </div>
+      <div class="field">
+        <label for="p-lieu">Lieu approximatif de la perte <span class="hint">(facultatif)</span></label>
+        <input type="text" id="p-lieu" placeholder="Ville, quartier...">
+      </div>
+      <label class="consent">
+        <input type="checkbox" required>
+        J'accepte que mes coordonnées soient transmises à la personne ayant trouvé ma carte, uniquement en cas de correspondance.
+      </label>
+      <div class="form-note">Aucun paiement n'est requis pour signaler une perte. Nous vous recommandons aussi de déclarer la perte auprès de la gendarmerie ou du commissariat de votre lieu de résidence.</div>
+      <button type="submit" class="btn btn-primary submit-btn">Envoyer ma déclaration</button>
+      <div class="confirm">Déclaration enregistrée. Nous vous contacterons si une correspondance est trouvée.</div>
+    </form>
+  </div>
+
+  <div class="form-shell" id="trouve">
+    <div class="form-head">
+      <h3>J'ai trouvé une CNI</h3>
+      <span class="badge trouve">Déclaration de trouvaille</span>
+    </div>
+    <form onsubmit="return handleSubmit(event, 'trouve')">
+      <div class="field">
+        <label for="t-cni">Numéro inscrit sur la CNI trouvée</label>
+        <input type="text" id="t-cni" required maxlength="20" placeholder="Ex : 123456789">
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="t-nom">Votre nom</label>
+          <input type="text" id="t-nom" required>
+        </div>
+        <div class="field">
+          <label for="t-prenom">Votre prénom</label>
+          <input type="text" id="t-prenom" required>
+        </div>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="t-tel">Téléphone <span class="hint">(ex : +237 6 77 00 00 00)</span></label>
+          <input type="tel" id="t-tel" required>
+        </div>
+        <div class="field">
+          <label for="t-email">Email <span class="hint">(facultatif)</span></label>
+          <input type="email" id="t-email">
+        </div>
+      </div>
+      <div class="field">
+        <label for="t-lieu">Lieu où la carte a été trouvée</label>
+        <input type="text" id="t-lieu" placeholder="Ville, quartier...">
+      </div>
+      <label class="consent">
+        <input type="checkbox" required>
+        J'accepte que mes coordonnées soient transmises à la personne concernée, uniquement en cas de correspondance.
+      </label>
+      <div class="form-note">Merci pour votre honnêteté. Ce signalement est gratuit et ne demande aucune information bancaire.</div>
+      <button type="submit" class="btn btn-primary submit-btn">Signaler cette CNI trouvée</button>
+      <div class="confirm">Merci ! Votre signalement a bien été enregistré.</div>
+    </form>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="notice">
+    <div class="notice-icon">i</div>
+    <div>
+      <h3>Ce service ne remplace pas les démarches officielles</h3>
+      <p>Retrouver ma CNI est une initiative citoyenne de mise en relation. Pour un renouvellement de carte, la démarche officielle se fait auprès du Délégué général à la Sûreté nationale (DGSN) ou des centres d'enrôlement du Cameroun. Nous ne délivrons aucun document d'identité et ne demandons jamais votre numéro NNI, votre code secret ou vos identifiants bancaires.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="don">
+  <div class="donate">
+    <div>
+      <h3>Soutenir la plateforme</h3>
+      <p>Retrouver ma CNI reste gratuit pour tout le monde. Si le service vous a été utile, un don facultatif nous aide à couvrir l'hébergement et les SMS de mise en relation. Il n'est jamais demandé pour utiliser le service.</p>
+    </div>
+    <div class="momo-box">
+      <div class="label">Don via Mobile Money</div>
+      <div class="num">677 78 24 12</div>
+      <div class="sub">Entièrement facultatif</div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-head">
+    <h2>Questions fréquentes</h2>
+  </div>
+  <div class="faqs">
+    <div class="faq-item">
+      <h4>Dois-je payer pour signaler la perte de ma CNI ?</h4>
+      <p>Non. Signaler une perte ou une trouvaille est entièrement gratuit. Seul le don du bas de page est facultatif et ne conditionne jamais l'accès au service.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Quelles informations me demandez-vous ?</h4>
+      <p>Uniquement le numéro visible sur la carte, votre nom, prénom et un moyen de contact. Nous ne demandons jamais votre numéro NNI, votre code secret ou vos coordonnées bancaires.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Comment mes coordonnées sont-elles protégées ?</h4>
+      <p>Elles ne sont transmises à l'autre personne qu'en cas de correspondance confirmée, et seulement après votre accord explicite via la case à cocher du formulaire.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Que faire en parallèle de ce signalement ?</h4>
+      <p>Déclarez la perte auprès de la gendarmerie ou du commissariat le plus proche : cette déclaration officielle est nécessaire pour entamer un renouvellement auprès de la DGSN.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>
+      <div class="foot-brand">Retrouver ma CNI</div>
+      <div>Plateforme citoyenne de mise en relation perte / trouvaille de CNI au Cameroun.</div>
+    </div>
+    <div class="foot-links">
+      <a href="#perdu">J'ai perdu ma CNI</a>
+      <a href="#trouve">J'ai trouvé une CNI</a>
+      <a href="#don">Faire un don</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">© 2026 Retrouver ma CNI. Ce site est une initiative citoyenne, sans lien avec la DGSN ou l'État du Cameroun.</div>
+</footer>
+
+<script>
+  function handleSubmit(e, type){
+    e.preventDefault();
+    const form = e.target;
+    const confirmBox = form.querySelector('.confirm');
+    confirmBox.style.display = 'block';
+    form.querySelectorAll('input').forEach(i => { if(i.type !== 'checkbox') i.value=''; else i.checked=false; });
+    confirmBox.scrollIntoView({behavior:'smooth', block:'nearest'});
+    return false;
+  }
+</script>
+
+</body>
+</html>
